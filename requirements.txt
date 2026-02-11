@@ -1,0 +1,3 @@
+flask
+opencv-python
+$env:API_KEY="AIzaSyC-gy7bvTBbQMrS3ylDkYeOvfFz4E6HTZU"; npm run dev

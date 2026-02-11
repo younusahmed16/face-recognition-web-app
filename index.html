@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ULTRA AI FACE RECOGNITION</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="panel left">
+        <h2>SYSTEM</h2>
+        <p>Status: <span class="green">ONLINE</span></p>
+        <p>AI Core: ACTIVE</p>
+        <p>Firewall: ENABLED</p>
+    </div>
+
+    <div class="center">
+        <h1 class="title glitch">AI FACE INTERFACE</h1>
+
+        <div class="camera-frame">
+            <img src="{{ url_for('video') }}" class="video">
+
+            <div class="face-box">
+                <div class="scan-line"></div>
+                <div class="diag-scan"></div>
+            </div>
+        </div>
+
+        <button id="scanBtn" class="scan-btn">SCAN NOW</button>
+
+        <div id="scan-status" class="status">READY</div>
+
+        <div class="scan-progress">
+            <span id="scanBar"></span>
+        </div>
+
+        <div id="match-name" class="person-name hidden">
+            IDENTITY: <span id="personText"></span>
+        </div>
+    </div>
+
+    <div class="panel right">
+        <h2>FACE ANALYSIS</h2>
+        <p>Neural Scan</p>
+        <p>Depth Mapping</p>
+        <p>Threat Scan</p>
+    </div>
+
+</div>
+
+<div class="matrix"></div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

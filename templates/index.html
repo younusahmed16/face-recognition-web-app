@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- ================= META INFORMATION ================= -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time Face Recognition System</title>
+
+    <!-- ================= CSS LINK ================= -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- ================= INTERNAL COMMENTS =================
+         This HTML file is designed for:
+         - Live webcam streaming
+         - Real-time face recognition
+         - Displaying person name above face box
+         No buttons or AI-related fake elements are used
+    ======================================================== -->
+</head>
+
+<body>
+
+<!-- ================= MAIN CONTAINER ================= -->
+<div class="container">
+
+    <!-- ================= LEFT PANEL ================= -->
+    <div class="panel left">
+
+        <h2>System Status</h2>
+
+        <p>
+            Camera Status :
+            <span class="green">Active</span>
+        </p>
+
+        <p>
+            Detection Mode :
+            <span class="green">Live</span>
+        </p>
+
+        <p>
+            Recognition :
+            Enabled
+        </p>
+
+        <hr>
+
+        <p>
+            This system continuously monitors
+            faces using a live webcam feed and
+            identifies individuals by comparing
+            facial features with known images.
+        </p>
+
+    </div>
+    <!-- =============== END LEFT PANEL ================= -->
+
+    <!-- ================= CENTER PANEL ================= -->
+    <div class="center">
+
+        <!-- ======== TITLE SECTION ======== -->
+        <div class="header">
+            <h1>Face Recognition System</h1>
+            <p>Live Webcam Identification</p>
+        </div>
+
+        <!-- ======== CAMERA FRAME ======== -->
+        <div class="camera-frame">
+
+            <!--
+                Video stream is rendered here.
+                The backend (Flask) sends frames
+                with face box and name labels.
+            -->
+            <img
+                src="{{ url_for('video') }}"
+                class="video"
+                alt="Live Camera Feed"
+            >
+
+        </div>
+
+        <!-- ======== INFO TEXT ======== -->
+        <div class="info-text">
+            <p>
+                The system automatically detects faces
+                and displays the identified person's
+                name above the detected face.
+            </p>
+
+            <p>
+                If the person is not present in the
+                known faces database, the label
+                "Unknown" will be displayed.
+            </p>
+        </div>
+
+    </div>
+    <!-- =============== END CENTER PANEL ================= -->
+
+    <!-- ================= RIGHT PANEL ================= -->
+    <div class="panel right">
+
+        <h2>Recognition Details</h2>
+
+        <p>✔ Face Detection using Webcam</p>
+        <p>✔ Real-Time Processing</p>
+        <p>✔ Bounding Box Display</p>
+        <p>✔ Name Identification</p>
+
+        <hr>
+
+        <p>
+            Known faces are loaded from the
+            <strong>known_faces</strong> folder
+            on the server.
+        </p>
+
+        <p>
+            Each image filename is used
+            as the person's identity.
+        </p>
+
+    </div>
+    <!-- =============== END RIGHT PANEL ================= -->
+
+</div>
+<!-- ================= END MAIN CONTAINER ================= -->
+
+<!-- ================= FOOTER ================= -->
+<footer>
+
+    <p>
+        © 2026 Face Recognition Project
+    </p>
+
+    <p>
+        Developed using Python, OpenCV,
+        Flask, HTML, and CSS
+    </p>
+
+</footer>
+<!-- ================= END FOOTER ================= -->
+
+</body>
+</html>
